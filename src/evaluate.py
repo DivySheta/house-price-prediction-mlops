@@ -18,7 +18,7 @@ def evaluate(y_true_log, y_pred_log) -> dict:
     mae_dollars = mean_absolute_error(np.expm1(y_true_log), np.expm1(y_pred_log))
 
     return {
-        "rmse_log": round(rmse_log, 4),
-        "mae_dollars": round(mae_dollars, 0),
-        "r2": round(r2, 4),
-    }
+    "rmse_log": round(float(rmse_log), 4),
+    "mae_dollars": round(float(mae_dollars), 0),
+    "r2": round(float(r2), 4),
+}
