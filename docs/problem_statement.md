@@ -48,7 +48,7 @@ first estimate.
 
 ## 5. Baseline
 The simplest possible model ignores every feature and always predicts the
-**$160,000** sale price of the training data.
+**median** sale price of the training data.
 
 - Baseline RMSE (log scale): 0.4045
 - Baseline MAE ($): 54623.0
