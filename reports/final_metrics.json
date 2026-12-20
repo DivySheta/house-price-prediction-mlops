@@ -1,0 +1,12 @@
+{
+  "model": "lasso",
+  "params": {
+    "alpha": 0.00035617949760622557
+  },
+  "cv_rmse": 0.1114,
+  "test": {
+    "rmse_log": 0.1228,
+    "mae_dollars": 12413.0,
+    "r2": 0.9072
+  }
+}

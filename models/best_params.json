@@ -1,0 +1,21 @@
+{
+  "lasso": {
+    "params": {
+      "alpha": 0.00035617949760622557
+    },
+    "cv_rmse": 0.11142318726645636
+  },
+  "xgboost": {
+    "params": {
+      "n_estimators": 705,
+      "learning_rate": 0.047654178966479915,
+      "max_depth": 3,
+      "min_child_weight": 10,
+      "subsample": 0.6838779986683012,
+      "colsample_bytree": 0.4492597885861831,
+      "reg_alpha": 0.016785338741012155,
+      "reg_lambda": 5.580597148365305e-07
+    },
+    "cv_rmse": 0.10967573225498199
+  }
+}
