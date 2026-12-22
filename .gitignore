@@ -234,3 +234,7 @@ mlruns/
 mlflow.db
 mlruns/
 mlartifacts/
+
+venv-monitoring/
+monitoring/data/
+monitoring/reports/*.html

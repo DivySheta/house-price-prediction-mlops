@@ -8,3 +8,6 @@ mlflow.db
 __pycache__/
 *.ipynb
 .pytest_cache/
+
+venv-monitoring/
+monitoring/
