@@ -1,6 +1,6 @@
 """
 Train the FINAL model with the best hyperparameters, evaluate it
-ONCE on the test set, log everything to MLflow, and save it.
+on the test set, log everything to MLflow, and save it.
 Run from project root:  python -m src.train
 """
 import json
@@ -8,16 +8,32 @@ from pathlib import Path
 
 import joblib
 import mlflow
+import pandas as pd
 
 from src.evaluate import evaluate
 from src.models import make_pipeline
-from src.split import get_train_test
+from src.preprocessing import TARGET, clean_data
+from src.split import get_train_test, load_raw
 from src.tune import MLFLOW_URI, PARAMS_PATH, build_model
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MODEL_PATH = PROJECT_ROOT / "models" / "model.pkl"
 METRICS_PATH = PROJECT_ROOT / "reports" / "final_metrics.json"
-MODEL_NAME = "lasso"   # <- your choice from Part 2
+DEFAULTS_PATH = PROJECT_ROOT / "models" / "feature_defaults.json"
+MODEL_NAME = "lasso"
+
+
+def save_feature_defaults(train_index) -> None:
+    """Save 'typical house' values from the TRAINING data for the API."""
+    clean = clean_data(load_raw()).loc[train_index].drop(columns=[TARGET])
+    defaults = {}
+    for col in clean.columns:
+        if pd.api.types.is_numeric_dtype(clean[col]):
+            defaults[col] = float(clean[col].median())   # number: middle value
+        else:
+            defaults[col] = str(clean[col].mode()[0])    # text: most common value
+    DEFAULTS_PATH.write_text(json.dumps(defaults, indent=2))
+    print(f"Saved feature defaults to {DEFAULTS_PATH}")
 
 
 def main() -> None:
@@ -28,8 +44,8 @@ def main() -> None:
 
     pipeline = make_pipeline(build_model(MODEL_NAME, params), X_train)
     pipeline.fit(X_train, y_train)
+    save_feature_defaults(X_train.index)
 
-    # ===== The ONE AND ONLY time we use the test set =====
     test_scores = evaluate(y_test, pipeline.predict(X_test))
 
     joblib.dump(pipeline, MODEL_PATH)

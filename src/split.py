@@ -19,12 +19,17 @@ TEST_SIZE = 0.2
 RANDOM_STATE = 42
 
 
-def load_dataset() -> pd.DataFrame:
-    """Load from SQLite, clean, and add engineered features."""
+def load_raw() -> pd.DataFrame:
+    """Load the raw table from SQLite."""
     conn = sqlite3.connect(DB_PATH)
     df = pd.read_sql_query("SELECT * FROM houses", conn)
     conn.close()
-    return add_features(clean_data(df))
+    return df
+
+
+def load_dataset() -> pd.DataFrame:
+    """Load, clean, and add engineered features."""
+    return add_features(clean_data(load_raw()))
 
 
 def get_train_test():
